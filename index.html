@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吳仁凱 Adam Wu｜個人履歷與跨域實戰經歷</title>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#080D1A',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            amber: {
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 自訂滾動條與列印友善樣式 */
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 職務視角高亮動畫與狀態 */
+    .timeline-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .timeline-card.dimmed {
+      opacity: 0.38;
+      transform: scale(0.985);
+      filter: grayscale(40%);
+    }
+    .timeline-card.highlighted {
+      border-color: #D97706;
+      box-shadow: 0 10px 25px -5px rgba(217, 119, 6, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+
+    /* 列印 / 另存 PDF 專屬樣式 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .hero-bg {
+        background: #0F172A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1.5rem !important;
+      }
+      .timeline-card {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        margin-bottom: 0.75rem !important;
+      }
+      .section-block {
+        break-inside: avoid;
+      }
+      a {
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-[#F8FAFC] selection:bg-amber-600 selection:text-white">
+
+  <!-- 頂部固定導覽列 -->
+  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 text-white no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- 品牌識別 -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-bold text-white shadow-md group-hover:scale-105 transition-transform">
+          AW
+        </div>
+        <div>
+          <span class="font-bold tracking-wide text-base sm:text-lg">吳仁凱</span>
+          <span class="text-xs text-amber-400 font-medium ml-1.5 hidden sm:inline">Adam Wu</span>
+        </div>
+      </a>
+
+      <!-- 桌機版快速導覽 -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#highlights" class="hover:text-amber-400 transition-colors">核心優勢</a>
+        <a href="#experience" class="hover:text-amber-400 transition-colors">職涯經歷</a>
+        <a href="#skills" class="hover:text-amber-400 transition-colors">證照專長</a>
+        <a href="#about" class="hover:text-amber-400 transition-colors">自傳與求職條件</a>
+      </nav>
+
+      <!-- 功能按鈕：列印/PDF 與 快速聯絡 -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer" title="列印或另存為 PDF">
+          <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
+      <!-- 功能按鈕：列印/PDF -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-amber-600 hover:bg-amber-500 text-white shadow-sm transition-colors cursor-pointer" title="列印或另存為 PDF">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>列印 / 另存 PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero 個人商務簡介區 -->
+  <section id="top" class="hero-bg relative bg-[#0F172A] text-white overflow-hidden">
+    <!-- 背景幾何紋理裝飾 (純 SVG/CSS，無外部圖片依賴) -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F59E0B" stroke-width="0.75"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+      </svg>
+    </div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- 左側：個人頭銜與核心價值 -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            待業中・錄取後一週可正式到職
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-baseline gap-3">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+                吳仁凱
+              </h1>
+              <span class="text-xl sm:text-2xl font-semibold text-amber-400 tracking-wide">
+                Adam Wu
+              </span>
+            </div>
+            <p class="mt-3 text-base sm:text-lg lg:text-xl font-medium text-slate-200 leading-relaxed">
+              14~15年跨域實戰經驗｜<span class="text-amber-400">不動產土地開發與資產整合</span>・專案業務開發・金融行政風控
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+            兼具金融徵信審核的嚴謹細膩、百萬群眾募資的專案執行力，以及北台灣複雜產權與土地開發實務經驗。善於數據資料統整與高資產客戶溝通，能迅速融入團隊並成為主管最可靠的左右手。
+          </p>
+
+          <!-- 基本資料標籤列 -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm text-slate-200">
+              <i data-lucide="user" class="w-4 h-4 text-amber-400"></i>
+              男・37歲・役畢（2013/07）
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm text-slate-200">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+              台北市松山區
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm text-slate-200">
+              <i data-lucide="car" class="w-4 h-4 text-amber-400"></i>
+              普通小型車＆重型機車駕照（自備車輛）
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm text-slate-200">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400"></i>
+              臺北城市科技大學 餐飲二技畢業（2009/09~2012/06）
+            </span>
+          </div>
+        </div>
+
+        <!-- 右側：職涯定位與求職條件概覽卡片 (不含任何個人聯絡方式) -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 shadow-2xl">
+            <div class="flex items-center gap-3 border-b border-slate-700 pb-4 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white shadow-inner shrink-0">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-white">求職意向與基本概況</h2>
+                <p class="text-xs text-slate-400">總年資：14~15 年跨域工作經歷</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                <span class="text-slate-400">目前就業狀態</span>
+                <span class="font-semibold text-amber-400">待業中（錄取後一週可上班）</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                <span class="text-slate-400">希望工作地點</span>
+                <span class="font-semibold text-white">台北市（日班・全職）</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                <span class="text-slate-400">最高學歷背景</span>
+                <span class="font-semibold text-white">臺北城市科技大學 餐飲二技</span>
+              </div>
+            </div>
+
+            <!-- 應徵目標提示 -->
+            <div class="mt-4 pt-3 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+              <span class="text-slate-400">希望職稱與職類：</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-700 text-amber-300 font-medium">內勤</span>
+                <span class="px-2 py-0.5 rounded bg-slate-700 text-amber-300 font-medium">行政人員</span>
+                <span class="px-2 py-0.5 rounded bg-slate-700 text-amber-300 font-medium">業務</span>
+                <span class="px-2 py-0.5 rounded bg-slate-700 text-amber-300 font-medium">儲備幹部</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- 區塊 2：核心競爭力亮點 (4大數據與能力卡片) -->
+    <section id="highlights" class="section-block scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-amber-600">CORE COMPETENCIES</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">核心競爭力亮點</h2>
+        </div>
+        <p class="text-sm text-slate-500">結合第一線業務開發動能與後勤行政風控的複合型人才</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 卡片 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-500/40 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <div class="text-xs font-semibold text-amber-600 mb-1">14~15 年跨域歷練</div>
+          <h3 class="text-lg font-bold text-[#0F172A] mb-2">多元產業實戰整合</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            橫跨不動產土地開發、金融徵審行政、百萬募資專案與千人團隊管理，具備極高的環境適應力與跨部門協調視野。
+          </p>
+        </div>
+
+        <!-- 卡片 2 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-500/40 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="trending-up" class="w-6 h-6"></i>
+          </div>
+          <div class="text-xs font-semibold text-amber-600 mb-1">百萬級專案與通路實績</div>
+          <h3 class="text-lg font-bold text-[#0F172A] mb-2">從 0 到 1 商業落地</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            主導清潔用品群眾募資達百萬規模，並獨立完成後續台灣實體與電商全通路佈局、上架談判與行銷推廣。
+          </p>
+        </div>
+
+        <!-- 卡片 3 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-500/40 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="globe" class="w-6 h-6"></i>
+          </div>
+          <div class="text-xs font-semibold text-amber-600 mb-1">跨國千人組織管理</div>
+          <h3 class="text-lg font-bold text-[#0F172A] mb-2">國際市場溝通與培訓</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            曾全職拓展新加坡與馬來西亞市場，累積最高千人規模組織之溝通協調、制度培訓與自媒體經紀運作經驗。
+          </p>
+        </div>
+
+        <!-- 卡片 4 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-500/40 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="building-2" class="w-6 h-6"></i>
+          </div>
+          <div class="text-xs font-semibold text-amber-600 mb-1">不動產與數據整合專長</div>
+          <h3 class="text-lg font-bold text-[#0F172A] mb-2">精準開發與行政支援</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            持有不動產經紀營業員證照，擅長複雜產權分析、地籍名冊 Excel 數據整理與高資產地主/客戶陌生開發。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 3：互動式職涯時間軸 (含職務視角切換器) -->
+    <section id="experience" class="scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-amber-600">WORK EXPERIENCE</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">職涯實戰時間軸</h2>
+        </div>
+
+        <!-- 職務視角切換器 (互動篩選 / 高亮強調) -->
+        <div class="no-print bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-1.5" role="group" aria-label="職務視角切換器">
+          <button onclick="filterExperience('all', this)" class="filter-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0F172A] text-white transition-all cursor-pointer">
+            全部經歷 (8)
+          </button>
+          <button onclick="filterExperience('sales', this)" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+            業務開發與募資
+          </button>
+          <button onclick="filterExperience('finance', this)" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+            金融行政與審核
+          </button>
+          <button onclick="filterExperience('realestate', this)" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+            不動產與空間規劃
+          </button>
+        </div>
+      </div>
+
+      <!-- 視角提示狀態列 -->
+      <div id="filter-status" class="no-print mb-6 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs sm:text-sm text-amber-900 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span id="filter-status-text">目前顯示<strong>全部完整職涯軌跡</strong>，您可點擊上方「職務視角切換器」快速聚焦符合貴司職缺的核心資歷。</span>
+        </div>
+      </div>
+
+      <!-- 時間軸主體 -->
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-300 space-y-6">
+
+        <!-- 經歷 1：緯晉不動產 -->
+        <article class="timeline-card relative bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" data-tags="realestate sales">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-[#F8FAFC]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">業務助理</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-800">不動產 / 業務開發</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mt-1">緯晉不動產股份有限公司 <span class="text-slate-400 font-normal">｜新北市樹林區・不動產經營業</span></p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+              <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+              2025/10 ~ 2026/08（11個月）
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc list-inside marker:text-amber-600">
+            <li>協助主管推進北台灣土地開發與不動產銷售專案，涵蓋<strong class="text-slate-800">複雜產權、共有土地持分、繼承案件、公設保留地及重劃區</strong>等高專業度標的。</li>
+            <li>負責開發信函撰寫與高資產潛在買賣方接洽，建立並維護地主與投資方資料庫。</li>
+            <li>精通地籍資料與土地名冊整理，運用 <strong class="text-slate-800">Excel 進行大量地址去重、區域分類與產權篩選</strong>，並規劃現場勘查最佳路線以提升團隊作業效率。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 2：想不到創意科技 -->
+        <article class="timeline-card relative bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" data-tags="sales">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#0F172A] ring-4 ring-[#F8FAFC]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">專案業務</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-800">業務開發 / 百萬募資專案</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mt-1">想不到創意科技有限公司 <span class="text-slate-400 font-normal">｜新北市板橋區・藥品/化妝品及清潔用品批發業</span></p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+              <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+              2019/06 ~ 2020/03（10個月）
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc list-inside marker:text-amber-600">
+            <li>主導居家清潔用品群眾募資專案，從市場定位、產品賣點企劃到行銷推廣策略擬定，成功<strong class="text-slate-800">突破百萬募資金額</strong>。</li>
+            <li>募資達標後負責後續台灣全通路（包含線上電商平台與線下實體零售通路）之商業談判、上架推進與品牌行銷執行。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 3：三商美福室內裝修 -->
+        <article class="timeline-card relative bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" data-tags="realestate sales">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#0F172A] ring-4 ring-[#F8FAFC]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">室內設計師</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-800">不動產 / 空間規劃</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mt-1">三商美福室內裝修股份有限公司 <span class="text-slate-400 font-normal">｜台北市松山區・室內設計業（100~500人）</span></p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+              <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+              2018/07 ~ 2018/12（6個月）
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc list-inside marker:text-amber-600">
+            <li>負責客戶居家空間需求深度訪談、格局動線規劃提案與預算配置建議。</li>
+            <li>協調工班進度與材料品質驗收，培養建築空間美學與將客戶抽象需求精準轉化為落地專案的溝通能力。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 4：台新國際商業銀行（刷卡機審核） -->
+        <article class="timeline-card relative bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" data-tags="finance sales">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#0F172A] ring-4 ring-[#F8FAFC]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">刷卡機審核／融資信用業務人員</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-800">金融風控 / 徵審業務</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mt-1">台新國際商業銀行股份有限公司 <span class="text-slate-400 font-normal">｜台北市內湖區・銀行業（500人以上）</span></p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+              <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+              2017/02 ~ 2018/09（1年8個月）
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc list-inside marker:text-amber-600">
+            <li>負責特約商店刷卡機進件之<strong class="text-slate-800">徵信審核、營業資料查核與信用風險評估</strong>，確保符合金管會與銀行內控合規標準。</li>
+            <li>兼顧企業融資信用業務推廣，能在風險控管與業務達成之間取得最佳平衡。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 5：台新國際商業銀行（行政專員） -->
+        <article class="timeline-card relative bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" data-tags="finance">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#0F172A] ring-4 ring-[#F8FAFC]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">行政專員</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-800">金融行政 / 營運支援</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mt-1">台新國際商業銀行股份有限公司 <span class="text-slate-400 font-normal">｜台北市內湖區・銀行業</span></p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+              <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+              2016/05 ~ 2017/10（1年6個月）
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc list-inside marker:text-amber-600">
+            <li>執行大型金控內部行政作業支援、重要文件與表單核對歸檔，養成零誤差的細膩工作習慣。</li>
+            <li>協助跨部門流程追蹤與溝通協調，確保日常營運與專案進度高效順暢。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 6：跨域創業與自媒體階段補充標籤 -->
+        <article class="timeline-card relative bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-6 border border-slate-700 shadow-md" data-tags="sales">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-[#F8FAFC]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-amber-400">跨國組織領袖 ＆ 直播平台經紀人</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">跨域創業 / 團隊管理</span>
+              </div>
+              <p class="text-sm text-slate-300 mt-1">海外市場拓展（新加坡・馬來西亞）＆ 新媒體演藝經紀</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-300 bg-slate-950/60 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+              <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
+              2014 ~ 2018（跨域里程碑）
+            </div>
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            2014 至 2016 年全職拓展跨國直銷組織，成功將事業版圖延伸至<strong class="text-amber-300">新加坡與馬來西亞</strong>，建立最高達<strong class="text-amber-300">千人規模</strong>的業務團隊；2018 年組織穩定後跨足新媒體擔任直播平台經紀人，培訓並協助旗下主播成功登上平台熱門排行，展現卓越的商業敏銳度與人才孵化力。
+          </p>
+        </article>
+
+        <!-- 經歷 7：花旗銀行 -->
+        <article class="timeline-card relative bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" data-tags="finance sales">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#0F172A] ring-4 ring-[#F8FAFC]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">業務專員（電話行銷人員）</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-800">外商金融 / 業務開發</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mt-1">花旗銀行 <span class="text-slate-400 font-normal">｜台北市中山區・外商銀行業（500人以上）</span></p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+              <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+              2013/08 ~ 2014/09（1年2個月）
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc list-inside marker:text-amber-600">
+            <li>負責外商銀行金融商品電話行銷開發，在短時間內建立客戶信任並精準剖析理財與信貸需求。</li>
+            <li>磨練出高抗壓性、高強度溝通應對技巧與目標導向的成交執行力。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 8：雙聖美式餐廳 & 八方美學商旅 -->
+        <article class="timeline-card relative bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" data-tags="service">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-[#F8FAFC]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">餐飲與旅宿營運歷練（外場正職 / 內場中餐廚師）</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">服務營運 / 客戶關係基石</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-700 mt-1">雙聖美式餐廳（2年1個月）＆ 八方美學商旅（1年1個月） <span class="text-slate-400 font-normal">｜台北市內湖區・中正區</span></p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+              <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+              2009/06 ~ 2012/06（3年2個月）
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc list-inside marker:text-amber-600">
+            <li><strong class="text-slate-800">雙聖美式餐廳（外場正職 2010/06~2012/06）：</strong>負責第一線顧客接待、現場緊急狀況應變與客訴即時排解，培養細膩觀察力與向上回報機制。</li>
+            <li><strong class="text-slate-800">八方美學商旅（內場人員 2009/06~2010/06）：</strong>擔任商旅中餐廚師，落實標準化製程、食材成本控管與高峰時段穩定出餐節奏。</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 區塊 4：專業證照與技能矩陣 -->
+    <section id="skills" class="section-block scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold tracking-widest uppercase text-amber-600">CERTIFICATIONS & SKILLS</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">專業證照與核心技能矩陣</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- 左側：國家與專業證照 (視覺化徽章卡片) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-5">
+              <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A]">國家技術士與專業資格認證</h3>
+            </div>
+
+            <div class="space-y-3">
+              <!-- 證照 1 (重點高亮) -->
+              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="home" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-[#0F172A] text-sm sm:text-base">不動產經紀營業員</div>
+                  <div class="text-xs text-amber-800 mt-0.5">具備不動產交易法規、產權審查與經紀實務專業資格</div>
+                </div>
+              </div>
+
+              <!-- 證照 2 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-slate-800 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="badge-check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-[#0F172A] text-sm">丙級門市服務技術士</div>
+                  <div class="text-xs text-slate-500 mt-0.5">勞動部勞動力發展署技能檢定中心</div>
+                </div>
+              </div>
+
+              <!-- 證照 3 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-slate-800 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="badge-check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-[#0F172A] text-sm">丙級中餐(葷食)烹調技術士</div>
+                  <div class="text-xs text-slate-500 mt-0.5">勞動部勞動力發展署技能檢定中心</div>
+                </div>
+              </div>
+
+              <!-- 證照 4 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-slate-800 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="badge-check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-[#0F172A] text-sm">丙級調酒技術士</div>
+                  <div class="text-xs text-slate-500 mt-0.5">勞動部勞動力發展署技能檢定中心</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 語言能力 -->
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">語言溝通能力</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-800">中文（國語）</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#0F172A] text-white">精通</span>
+              </div>
+              <div class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-800">台語（閩南語）</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">中等・在地親和</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：軟體工具與實務技能進度矩陣 -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div>
+            <div class="flex items-center gap-2.5 mb-5">
+              <div class="w-9 h-9 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A]">商務軟體與實務核心技能</h3>
+            </div>
+
+            <!-- 進度條技能項目 -->
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                  <span class="text-slate-800">Excel 數據整理與名冊分析（去重、分類、表單彙整）</span>
+                  <span class="text-amber-600">90%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-[#0F172A] to-amber-600 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                  <span class="text-slate-800">陌生開發與高資產客戶關係維護（電話行銷 / 開發信函）</span>
+                  <span class="text-amber-600">95%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-[#0F172A] to-amber-600 rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                  <span class="text-slate-800">專案規劃與通路拓展（群眾募資、品牌上架、團隊培訓）</span>
+                  <span class="text-amber-600">88%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-[#0F172A] to-amber-600 rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                  <span class="text-slate-800">Office 商務文書應用（Word 公文提案 / PowerPoint 簡報 / Outlook）</span>
+                  <span class="text-amber-600">85%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-[#0F172A] to-amber-600 rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 專業職能標籤雲 -->
+          <div class="pt-4 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">擅長工具與核心職能</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#Excel</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#Word</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#PowerPoint</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#Outlook</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#Windows系統操作</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#櫃檯門市接待與需求服務</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#地籍資料統整</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#複雜產權與持分分析</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#金融徵信與風險審核</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">#百萬群眾募資企劃</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 區塊 5：精煉版自傳與求職條件摘要 -->
+    <section id="about" class="section-block scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold tracking-widest uppercase text-amber-600">AUTOBIOGRAPHY & PREFERENCES</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">職涯理念與精煉自傳</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- 左側：結構化三段式自傳 -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          
+          <!-- 段落一 -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">01</span>
+              <h3 class="text-lg font-bold text-[#0F172A]">從餐飲現場到金融風控的細膩底蘊</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed pl-9">
+              我出生於台北市，五專與二技皆就讀餐飲管理科系，在校七年間不僅保持中上學業成績並修習商業管理課程，更累積了長達五年的餐飲實務歷練。這段經歷教會我如何在高壓現場快速洞察顧客需求、冷靜排解客訴，並養成<strong class="text-slate-800">「把事情處理得細膩並即時向主管回報」</strong>的職人習慣。退伍後進入花旗銀行擔任電話行銷專員，隨後於台新銀行歷練行政專員與刷卡機徵信審核人員，進一步鍛鍊出嚴謹的金融合規意識與風險把關能力。
+            </p>
+          </div>
+
+          <!-- 段落二 -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">02</span>
+              <h3 class="text-lg font-bold text-[#0F172A]">千人組織與百萬募資的實戰突破</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed pl-9">
+              20歲起我便勇於挑戰業務組織發展，歷經十年耕耘並於 2014 至 2016 年全職投入海外市場拓展，成功將團隊版圖延伸至<strong class="text-slate-800">新加坡與馬來西亞，累積最高達千人規模的組織溝通與培訓經驗</strong>；2018 年更順應數位趨勢擔任直播平台經紀人，協助多位主播躍升平台熱門行列。2019 年轉戰貿易公司擔任專案業務，主導清潔用品群眾募資專案一舉突破<strong class="text-slate-800">百萬募資佳績</strong>，並獨立完成後續台灣線上與實體全通路的上架談判與行銷落地。
+            </p>
+          </div>
+
+          <!-- 段落三 -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">03</span>
+              <h3 class="text-lg font-bold text-[#0F172A]">整合不動產專業與行政執行力的未來展望</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed pl-9">
+              近年我取得不動產經紀營業員資格，並於緯晉不動產擔任業務助理期間，協助主管推進北台灣土地開發與複雜產權整合專案，從開發信函撰寫、地籍資料 Excel 去重分類到實地勘查規劃，深刻體會精準後勤支援對業務成交的關鍵價值。我期許進入貴公司後，能立即發揮<strong class="text-slate-800">「業務開發的積極度」與「內勤行政的嚴謹度」</strong>，持續自我精進、全力達成團隊目標。誠摯期盼能有機會與您進一步面談！
+            </p>
+          </div>
+
+        </div>
+
+        <!-- 右側：求職條件摘要表 -->
+        <div class="lg:col-span-4 bg-[#0F172A] text-white rounded-2xl p-6 shadow-lg border border-slate-800">
+          <div class="flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-800">
+            <i data-lucide="clipboard-check" class="w-5 h-5 text-amber-400"></i>
+            <h3 class="text-lg font-bold">求職條件摘要</h3>
+          </div>
+
+          <dl class="space-y-3.5 text-sm">
+            <div class="flex justify-between items-start gap-4 pb-2.5 border-b border-slate-800/80">
+              <dt class="text-slate-400 shrink-0">希望職稱</dt>
+              <dd class="font-semibold text-right text-amber-300">內勤行政、專案業務、儲備幹部、不動產開發</dd>
+            </div>
+            <div class="flex justify-between items-center gap-4 pb-2.5 border-b border-slate-800/80">
+              <dt class="text-slate-400">希望性質</dt>
+              <dd class="font-medium text-right">全職工作</dd>
+            </div>
+            <div class="flex justify-between items-center gap-4 pb-2.5 border-b border-slate-800/80">
+              <dt class="text-slate-400">上班時段</dt>
+              <dd class="font-medium text-right">日班</dd>
+            </div>
+            <div class="flex justify-between items-center gap-4 pb-2.5 border-b border-slate-800/80">
+              <dt class="text-slate-400">可上班日</dt>
+              <dd class="font-semibold text-right text-emerald-400">錄取後一週可上班</dd>
+            </div>
+            <div class="flex justify-between items-center gap-4 pb-2.5 border-b border-slate-800/80">
+              <dt class="text-slate-400">希望地點</dt>
+              <dd class="font-medium text-right">台北市（雙北地區皆可配合外勤）</dd>
+            </div>
+            <div class="flex justify-between items-center gap-4">
+              <dt class="text-slate-400">希望待遇</dt>
+              <dd class="font-medium text-right">面議（依公司規定與績效制度）</dd>
+            </div>
+          </dl>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 no-print">
+            <button onclick="window.print()" class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>列印或另存完整履歷 PDF</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="font-medium text-slate-300">吳仁凱 Adam Wu｜個人商務履歷網站</p>
+      <p class="mt-1 text-slate-500">台北市松山區 ｜ 臺北城市科技大學 餐飲二技畢業</p>
+    </div>
+  </footer>
+
+  <!-- 互動腳本 -->
+  <script>
+    // 初始化 Lucide Icons
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    // 職務視角切換器邏輯 (高亮符合條件的經歷，淡化其餘項目)
+    function filterExperience(category, btnElement) {
+      // 更新按鈕樣式
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-[#0F172A]', 'text-white', 'font-semibold');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-medium');
+      });
+      btnElement.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-medium');
+      btnElement.classList.add('bg-[#0F172A]', 'text-white', 'font-semibold');
+
+      // 篩選與高亮卡片
+      const cards = document.querySelectorAll('.timeline-card');
+      let matchCount = 0;
+
+      cards.forEach(card => {
+        const tags = card.getAttribute('data-tags') || '';
+        card.classList.remove('highlighted', 'dimmed');
+
+        if (category === 'all') {
+          matchCount++;
+        } else if (tags.includes(category)) {
+          card.classList.add('highlighted');
+          matchCount++;
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+
+      // 更新狀態提示文字
+      const statusText = document.getElementById('filter-status-text');
+      const categoryNames = {
+        all: '全部完整職涯軌跡',
+        sales: '業務開發與百萬募資專案',
+        finance: '金融徵審風控與行政支援',
+        realestate: '不動產土地開發與空間規劃'
+      };
+
+      if (category === 'all') {
+        statusText.innerHTML = `目前顯示<strong>${categoryNames.all}</strong>，您可點擊上方「職務視角切換器」快速聚焦符合貴司職缺的核心資歷。`;
+      } else {
+        statusText.innerHTML = `已為您高亮標示【<strong>${categoryNames[category]}</strong>】相關實戰經歷（共 <strong>${matchCount}</strong> 項核心資歷）。`;
+      }
+    }
+  </script>
+</body>
+</html>
